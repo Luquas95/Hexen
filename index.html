@@ -1,0 +1,72 @@
+<!doctype html>
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+        <meta name="theme-color" content="#000000" />
+        <title>Hexen</title>
+        <style>
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+
+            html,
+            body {
+                margin: 0;
+                height: 100%;
+                overflow: hidden;
+                overscroll-behavior: none;
+            }
+
+            body {
+                background: black;
+            }
+
+            #canvas-container {
+                width: 100dvw;
+                height: 100dvh;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            /*
+             * Scale the pixel canvas up to fill the window while keeping its aspect ratio and staying crisp.
+             * The engine sets the --canvas-* custom properties; the fallbacks match the game's 180x320 screen.
+             */
+            #canvas-container canvas {
+                display: block;
+                outline: none;
+                touch-action: none;
+                user-select: none;
+                -webkit-user-select: none;
+                -webkit-touch-callout: none;
+                image-rendering: pixelated;
+                width: min(
+                    100dvw,
+                    calc(100dvh * var(--canvas-aspect-w, 180) / var(--canvas-aspect-h, 320)),
+                    var(--canvas-max-w, 720px)
+                );
+                height: min(
+                    100dvh,
+                    calc(100dvw * var(--canvas-aspect-h, 320) / var(--canvas-aspect-w, 180)),
+                    var(--canvas-max-h, 1280px)
+                );
+            }
+
+            @supports (image-rendering: crisp-edges) {
+                #canvas-container canvas {
+                    image-rendering: crisp-edges;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="canvas-container"><canvas id="blit386-canvas"></canvas></div>
+        <script type="module" src="/src/game.js"></script>
+    </body>
+</html>
