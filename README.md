@@ -18,9 +18,9 @@ A hex stack sorting puzzle built with [BLIT386](https://blit386.dev), in a PICO-
 ## Run it
 
 ```sh
-npm install
-npm run dev        # play at the address it prints
-npm run build      # finished game in dist/
+bun install
+bun run dev        # play at the address it prints
+bun run build      # finished game in dist/
 bun test           # rule tests (tests/logic.test.js)
 ```
 
