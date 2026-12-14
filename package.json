@@ -1,6 +1,7 @@
 {
   "name": "hexen",
   "version": "0.1.0",
+  "license": "MIT",
   "private": true,
   "packageManager": "bun@1.4.4",
   "type": "module",
