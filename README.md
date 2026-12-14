@@ -30,3 +30,7 @@ Add `?seed=42` to the address for the same stacks every run.
 
 - `src/logic.js` - the rules (board, merging, clearing, difficulty numbers at the top of the file).
 - `src/game.js` - drawing, pointer input, animation, sound.
+
+## License
+
+[MIT](LICENSE)
