@@ -16,6 +16,6 @@
   },
   "devDependencies": {
     "@blit386/kit": "^1.9.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.2"
   }
 }
