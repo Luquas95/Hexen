@@ -2,3 +2,5 @@ node_modules/
 dist/
 screenshots/
 .DS_Store
+.env
+.env.*
